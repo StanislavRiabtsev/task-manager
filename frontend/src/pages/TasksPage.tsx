@@ -1,7 +1,3 @@
-// ============================================================
-//  TasksPage – Dashboard / Lista zadań
-// ============================================================
-
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTasks } from '../hooks/useTasks';

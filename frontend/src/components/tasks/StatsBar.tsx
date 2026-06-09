@@ -1,7 +1,3 @@
-// ============================================================
-//  StatsBar – pasek statystyk w górnej części dashboardu
-// ============================================================
-
 import React from 'react';
 import { TaskStats } from '../../types';
 

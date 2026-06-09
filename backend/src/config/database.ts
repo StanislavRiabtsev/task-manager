@@ -3,7 +3,6 @@ import dotenv from "dotenv";
 
 dotenv.config();
 
-// Создаём пул подключений к MySQL
 export const pool = mysql.createPool({
   host: process.env.DB_HOST,
   port: Number(process.env.DB_PORT),
@@ -13,14 +12,13 @@ export const pool = mysql.createPool({
   connectionLimit: 10,
 });
 
-// Функция проверки подключения
 export async function testConnection() {
   try {
     const connection = await pool.getConnection();
-    console.log("✅ Подключение к MySQL успешно!");
+    console.log("✅ Połączenie z MySQL nawiązane pomyślnie!");
     connection.release();
   } catch (error) {
-    console.error("❌ Ошибка подключения к MySQL:", error);
+    console.error("❌ Błąd połączenia z MySQL:", error);
     throw error;
   }
 }

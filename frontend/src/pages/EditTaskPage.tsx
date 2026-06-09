@@ -1,7 +1,3 @@
-// ============================================================
-//  EditTaskPage – formularz edycji istniejącego zadania
-// ============================================================
-
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams, Link } from 'react-router-dom';
 import TaskForm from '../components/tasks/TaskForm';
@@ -17,7 +13,6 @@ const EditTaskPage: React.FC = () => {
   const [fetchError, setFetchError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
 
-  // Pobierz zadanie
   useEffect(() => {
     const fetchTask = async () => {
       if (!id) { setFetchError('Brak ID zadania.'); setLoading(false); return; }
@@ -40,7 +35,6 @@ const EditTaskPage: React.FC = () => {
     setTimeout(() => navigate('/'), 1200);
   };
 
-  // ── Loading ──
   if (loading) {
     return (
       <div className="spinner-wrap">
@@ -50,7 +44,6 @@ const EditTaskPage: React.FC = () => {
     );
   }
 
-  // ── Error ──
   if (fetchError || !task) {
     return (
       <div className="page-content" style={{ maxWidth: '680px' }}>

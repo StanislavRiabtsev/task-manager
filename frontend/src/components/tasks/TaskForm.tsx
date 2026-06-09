@@ -1,7 +1,3 @@
-// ============================================================
-//  TaskForm – formularz tworzenia i edycji zadania
-// ============================================================
-
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { CreateTaskPayload, Task, TaskStatus } from '../../types';
@@ -39,7 +35,6 @@ const TaskForm: React.FC<TaskFormProps> = ({
   const [submitting, setSubmitting] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
 
-  // ── Zmiana pola ──
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
   ) => {
@@ -50,7 +45,6 @@ const TaskForm: React.FC<TaskFormProps> = ({
     }
   };
 
-  // ── Walidacja ──
   const validate = (): boolean => {
     const newErrors: FormErrors = {};
     if (!form.title.trim()) {
@@ -67,7 +61,6 @@ const TaskForm: React.FC<TaskFormProps> = ({
     return Object.keys(newErrors).length === 0;
   };
 
-  // ── Submit ──
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!validate()) return;

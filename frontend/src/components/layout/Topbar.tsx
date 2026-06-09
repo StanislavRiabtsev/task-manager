@@ -1,7 +1,3 @@
-// ============================================================
-//  Topbar – górny pasek nawigacji
-// ============================================================
-
 import React from 'react';
 import { useLocation, Link } from 'react-router-dom';
 

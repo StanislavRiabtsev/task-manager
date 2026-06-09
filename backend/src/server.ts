@@ -1,7 +1,3 @@
-// ============================================================
-//  server.ts – punkt startowy aplikacji Express
-// ============================================================
-
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
@@ -16,10 +12,6 @@ dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 5000;
-
-// ──────────────────────────────────────────────
-// Middleware globalne
-// ──────────────────────────────────────────────
 
 app.use(helmet());
 app.use(
@@ -36,10 +28,6 @@ if (process.env.NODE_ENV !== "test") {
   app.use(morgan("dev"));
 }
 
-// ──────────────────────────────────────────────
-// Health check
-// ──────────────────────────────────────────────
-
 app.get("/health", (_req, res) => {
   res.json({
     status: "ok",
@@ -48,22 +36,10 @@ app.get("/health", (_req, res) => {
   });
 });
 
-// ──────────────────────────────────────────────
-// API Routes
-// ──────────────────────────────────────────────
-
 app.use("/api/tasks", taskRoutes);
-
-// ──────────────────────────────────────────────
-// Error handlers (muszą być na końcu)
-// ──────────────────────────────────────────────
 
 app.use(notFoundHandler);
 app.use(errorHandler);
-
-// ──────────────────────────────────────────────
-// Start serwera
-// ──────────────────────────────────────────────
 
 const startServer = async (): Promise<void> => {
   await testConnection();

@@ -1,7 +1,3 @@
-// ============================================================
-//  TaskCard – karta podsumowania zadania (widok mobilny/grid)
-// ============================================================
-
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Task } from '../../types';

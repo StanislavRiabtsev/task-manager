@@ -1,15 +1,7 @@
-// ============================================================
-//  Task Model – reprezentacja danych + zapytania SQL (Repository)
-// ============================================================
-
 import { pool } from "../config/database";
 import { ResultSetHeader, RowDataPacket } from "mysql2";
 
-// ──────────────────────────────────────────────
-// Typy
-// ──────────────────────────────────────────────
-
-export type TaskStatus = 0 | 1; // 0 = aktywne, 1 = ukończone
+export type TaskStatus = 0 | 1;
 
 export interface Task {
   id: number;
@@ -35,14 +27,7 @@ export interface TaskFilters {
   status?: TaskStatus;
 }
 
-// ──────────────────────────────────────────────
-// TaskModel – metody dostępu do bazy
-// ──────────────────────────────────────────────
-
 export const TaskModel = {
-  /**
-   * Pobierz wszystkie zadania (opcjonalnie filtrowane po statusie)
-   */
   async findAll(filters: TaskFilters = {}): Promise<Task[]> {
     let sql = "SELECT * FROM tasks";
     const params: unknown[] = [];
@@ -58,9 +43,6 @@ export const TaskModel = {
     return rows as Task[];
   },
 
-  /**
-   * Pobierz jedno zadanie po ID
-   */
   async findById(id: number): Promise<Task | null> {
     const [rows] = await pool.execute<RowDataPacket[]>(
       "SELECT * FROM tasks WHERE id = ?",
@@ -70,9 +52,6 @@ export const TaskModel = {
     return tasks.length > 0 ? tasks[0] : null;
   },
 
-  /**
-   * Utwórz nowe zadanie
-   */
   async create(data: CreateTaskDTO): Promise<Task> {
     const { title, description = null, status = 0 } = data;
 
@@ -88,9 +67,6 @@ export const TaskModel = {
     return newTask;
   },
 
-  /**
-   * Zaktualizuj istniejące zadanie
-   */
   async update(id: number, data: UpdateTaskDTO): Promise<Task | null> {
     const fields: string[] = [];
     const params: unknown[] = [];
@@ -119,9 +95,6 @@ export const TaskModel = {
     return this.findById(id);
   },
 
-  /**
-   * Usuń zadanie
-   */
   async delete(id: number): Promise<boolean> {
     const [result] = await pool.execute<ResultSetHeader>(
       "DELETE FROM tasks WHERE id = ?",
@@ -130,9 +103,6 @@ export const TaskModel = {
     return (result as ResultSetHeader).affectedRows > 0;
   },
 
-  /**
-   * Statystyki
-   */
   async getStats(): Promise<{
     total: number;
     active: number;

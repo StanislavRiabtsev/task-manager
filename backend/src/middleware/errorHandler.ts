@@ -1,12 +1,4 @@
-// ============================================================
-//  Middleware – obsługa błędów
-// ============================================================
-
 import { Request, Response, NextFunction } from 'express';
-
-// ──────────────────────────────────────────────
-// Klasa błędu aplikacji
-// ──────────────────────────────────────────────
 
 export class AppError extends Error {
   public readonly statusCode: number;
@@ -21,17 +13,9 @@ export class AppError extends Error {
   }
 }
 
-// ──────────────────────────────────────────────
-// Globalny handler 404 (nieznane ścieżki)
-// ──────────────────────────────────────────────
-
 export const notFoundHandler = (req: Request, _res: Response, next: NextFunction): void => {
   next(new AppError(`Nie znaleziono ścieżki: ${req.method} ${req.originalUrl}`, 404));
 };
-
-// ──────────────────────────────────────────────
-// Globalny handler błędów
-// ──────────────────────────────────────────────
 
 export const errorHandler = (
   err: Error,
@@ -50,7 +34,6 @@ export const errorHandler = (
     return;
   }
 
-  // Błędy MySQL
   const mysqlError = err as NodeJS.ErrnoException;
   if (mysqlError.code === 'ER_DUP_ENTRY') {
     res.status(409).json({
@@ -60,7 +43,6 @@ export const errorHandler = (
     return;
   }
 
-  // Nieznane błędy
   console.error('💥 Nieznany błąd:', err);
   res.status(500).json({
     success: false,

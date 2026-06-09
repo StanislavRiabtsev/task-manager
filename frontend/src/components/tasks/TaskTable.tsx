@@ -1,7 +1,3 @@
-// ============================================================
-//  TaskTable – tabela zadań z akcjami
-// ============================================================
-
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Task } from '../../types';
@@ -13,7 +9,6 @@ interface TaskTableProps {
   onToggleStatus: (task: Task) => Promise<void>;
 }
 
-// ── Helper ──
 const formatDate = (iso: string): string => {
   const d = new Date(iso);
   return d.toLocaleDateString('pl-PL', { day: '2-digit', month: '2-digit', year: 'numeric' });
@@ -24,7 +19,6 @@ const truncate = (text: string | null, max = 80): string => {
   return text.length > max ? text.slice(0, max) + '…' : text;
 };
 
-// ── Confirm Modal ──
 interface ConfirmModalProps {
   title: string;
   onConfirm: () => void;
@@ -48,7 +42,6 @@ const ConfirmModal: React.FC<ConfirmModalProps> = ({ title, onConfirm, onCancel 
   </div>
 );
 
-// ── Main ──
 const TaskTable: React.FC<TaskTableProps> = ({ tasks, loading, onDelete, onToggleStatus }) => {
   const navigate = useNavigate();
   const [confirmId, setConfirmId] = useState<number | null>(null);

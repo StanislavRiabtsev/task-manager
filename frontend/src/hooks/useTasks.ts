@@ -1,7 +1,3 @@
-// ============================================================
-//  useTasks – custom hook do zarządzania stanem zadań
-// ============================================================
-
 import { useState, useEffect, useCallback } from 'react';
 import { Task, TaskStats, FilterType } from '../types';
 import { taskService } from '../services/taskService';

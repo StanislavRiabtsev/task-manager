@@ -1,7 +1,3 @@
-// ============================================================
-//  CreateTaskPage – formularz tworzenia nowego zadania
-// ============================================================
-
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import TaskForm from '../components/tasks/TaskForm';
@@ -15,7 +11,6 @@ const CreateTaskPage: React.FC = () => {
   const handleSubmit = async (payload: CreateTaskPayload): Promise<void> => {
     await taskService.createTask(payload);
     setSuccess(true);
-    // Redirect po chwili
     setTimeout(() => navigate('/'), 1200);
   };
 

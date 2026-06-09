@@ -1,7 +1,3 @@
-// ============================================================
-//  App.tsx – główny komponent + routing
-// ============================================================
-
 import React from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import './styles/global.css';

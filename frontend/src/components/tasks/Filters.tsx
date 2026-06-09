@@ -1,7 +1,3 @@
-// ============================================================
-//  Filters – przełącznik filtrów: Wszystkie / Aktywne / Ukończone
-// ============================================================
-
 import React from 'react';
 import { FilterType, TaskStats } from '../../types';
 

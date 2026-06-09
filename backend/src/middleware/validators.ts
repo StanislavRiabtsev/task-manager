@@ -1,7 +1,3 @@
-// ============================================================
-//  Walidatory – express-validator
-// ============================================================
-
 import { body } from 'express-validator';
 
 export const createTaskValidators = [

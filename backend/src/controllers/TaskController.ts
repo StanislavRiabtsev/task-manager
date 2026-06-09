@@ -1,15 +1,8 @@
-// ============================================================
-//  TaskController – obsługa żądań HTTP (warstwa kontrolera MVC)
-// ============================================================
-
 import { Request, Response, NextFunction } from 'express';
 import { validationResult } from 'express-validator';
 import { TaskModel, TaskStatus } from '../models/Task';
 import { AppError } from '../middleware/errorHandler';
 
-// ──────────────────────────────────────────────
-// Helper: sprawdź wyniki walidacji
-// ──────────────────────────────────────────────
 const validateRequest = (req: Request): void => {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
@@ -20,15 +13,7 @@ const validateRequest = (req: Request): void => {
   }
 };
 
-// ──────────────────────────────────────────────
-// Kontroler
-// ──────────────────────────────────────────────
-
 export const TaskController = {
-  /**
-   * GET /api/tasks
-   * Pobiera wszystkie zadania (z opcjonalnym filtrem status=0|1)
-   */
   getAllTasks: async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
       const statusParam = req.query.status;
@@ -55,10 +40,6 @@ export const TaskController = {
     }
   },
 
-  /**
-   * GET /api/tasks/:id
-   * Pobiera jedno zadanie
-   */
   getTaskById: async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
       const id = Number(req.params.id);
@@ -73,10 +54,6 @@ export const TaskController = {
     }
   },
 
-  /**
-   * POST /api/tasks
-   * Tworzy nowe zadanie
-   */
   createTask: async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
       validateRequest(req);
@@ -99,10 +76,6 @@ export const TaskController = {
     }
   },
 
-  /**
-   * PUT /api/tasks/:id
-   * Aktualizuje istniejące zadanie
-   */
   updateTask: async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
       validateRequest(req);
@@ -131,10 +104,6 @@ export const TaskController = {
     }
   },
 
-  /**
-   * DELETE /api/tasks/:id
-   * Usuwa zadanie
-   */
   deleteTask: async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
       const id = Number(req.params.id);
@@ -155,10 +124,6 @@ export const TaskController = {
     }
   },
 
-  /**
-   * GET /api/tasks/stats
-   * Statystyki zadań
-   */
   getStats: async (_req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
       const stats = await TaskModel.getStats();
